@@ -59,7 +59,7 @@ public class Wrappers {
 
         try {
             for (WebElement element : elements) {
-                if (element.getText().equals(dropdownText1)) {
+                if (element.getText().contains(dropdownText1)) {
                     element.click();
                     break;
                 }
@@ -78,12 +78,16 @@ public class Wrappers {
         }
     }
 
-    public static String getDateSevenDaysAgo(int day) {
-        LocalDate currentDate = LocalDate.now();
-        LocalDate dateminus7days = currentDate.minusDays(day);
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("mm/dd/yyyy");
-        String formatedDate = dateminus7days.format(formatter);
-        return formatedDate;
+    public static String getDateSevenDaysAgo(int days) {
+        // LocalDate currentDate = LocalDate.now();
+        // LocalDate dateminus7days = currentDate.minusDays(day);
+        // DateTimeFormatter formatter = DateTimeFormatter.ofPattern("mm/dd/yyyy");
+        // String formatedDate = dateminus7days.format(formatter);
+        // return formatedDate;
+
+        LocalDate date = LocalDate.now().minusDays(days);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        return date.format(formatter);
     }
 
     public static String getEpochimeAsString() {
