@@ -40,7 +40,7 @@ public class TestCases {
         String timestamp = Wrappers.getEpochimeAsString();
         System.out.println("Wait 2");
         Thread.sleep(3000);
-        Wrappers.enterText(txtPracticeAutomation, practiceAutomationText + " " + timestamp);
+        Wrappers.enterText(txtPracticeAutomation, practiceAutomationText + "" + timestamp);
 
         System.out.println("Wait 3");
         Thread.sleep(3000);
@@ -115,7 +115,7 @@ public class TestCases {
     @AfterTest
     public void endTest() {
        // driver.close();
-      //  driver.quit();
+        driver.quit();
 
     }
 }
