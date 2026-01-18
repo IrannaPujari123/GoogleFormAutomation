@@ -7,10 +7,13 @@ import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.logging.Level;
 // import io.github.bonigarcia.wdm.WebDriverManager;
@@ -21,10 +24,15 @@ public class TestCases {
 
     @Test
     void testCase01() throws Exception {
-        WebElement txtName = driver.findElement(By.xpath("//div[contains(@class,'k3kHxc ')]//input"));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+       WebElement txtName = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//div[contains(@class,'k3kHxc')]//input")));
+
         System.out.println("Wait 1");
         Thread.sleep(3000);
-        Wrappers.enterText(txtName, "iranna");
+        Wrappers.enterText(txtName, "Crio User");
 
         WebElement txtPracticeAutomation = driver.findElement(By.xpath("//textarea"));
         String practiceAutomationText = "I want to be a Automation Test Engineer";
