@@ -83,7 +83,11 @@ public class TestCases {
         Thread.sleep(5000);
         WebElement successMassage = driver
                 .findElement(By.xpath("//div[contains(text(),'Thanks for your response,')]"));
-        System.out.println(successMassage.getText());
+        
+
+        if (successMassage.getText().contains("Thanks for your response")) {
+            System.out.println(successMassage.getText());
+        }
 
     }
 
