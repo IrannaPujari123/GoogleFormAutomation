@@ -46,7 +46,7 @@ public class TestCases {
                 .findElement(By.xpath("//div[contains(@class,'DEh1R')]"));
 
         System.out.println("Wait 5");
-        Thread.sleep(5000);
+        Thread.sleep(3000);
         Wrappers.clickOnElement(driver, clickdropdown);
 
          List<WebElement> dropDownList1 = driver
