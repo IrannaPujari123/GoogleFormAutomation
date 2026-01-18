@@ -32,10 +32,10 @@ public class TestCases {
 
         System.out.println("Wait 1");
         Thread.sleep(3000);
-        Wrappers.enterText(txtName, "Crio User");
+        Wrappers.enterText(txtName, "Crio Learner");
 
         WebElement txtPracticeAutomation = driver.findElement(By.xpath("//textarea"));
-        String practiceAutomationText = "I want to be a Automation Test Engineer";
+        String practiceAutomationText = "I want to be the best QA Engineer! ";
 
         String timestamp = Wrappers.getEpochimeAsString();
         System.out.println("Wait 2");
@@ -75,14 +75,14 @@ public class TestCases {
         WebElement minuteElement = driver.findElement(By.xpath("//input[@aria-label='Minute']"));
         WebElement submitButton = driver.findElement(By.xpath("//div[@class='lRwqcd']/div"));
 
-        Wrappers.enterText(hourElement, "08");
-        Wrappers.enterText(minuteElement, "15");
+        Wrappers.enterText(hourElement, "07");
+        Wrappers.enterText(minuteElement, "30");
         Wrappers.clickOnElement(driver, submitButton);
 
         System.out.println("Wait 8");
-        Thread.sleep(3000);
+        Thread.sleep(5000);
         WebElement successMassage = driver
-                .findElement(By.xpath("//span[text()='QA Assignment - Automate Google Forms']"));
+                .findElement(By.xpath("//div[contains(text(),'Thanks for your response,')]"));
         System.out.println(successMassage.getText());
 
     }
@@ -115,7 +115,7 @@ public class TestCases {
     @AfterTest
     public void endTest() {
        // driver.close();
-        driver.quit();
+      //  driver.quit();
 
     }
 }
